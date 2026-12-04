@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-A digital marketplace for buying and selling UI components, templates, and icons. Built with Next.js 14 (App Router), TypeScript, and a PostgreSQL database.
+A digital marketplace for buying and selling UI components, templates, and icons. Built with Next.js 16 (App Router), TypeScript, and a PostgreSQL database.
 
 ## Development Commands
 
@@ -20,7 +20,7 @@ npx prisma studio    # Open Prisma database GUI
 ## Architecture
 
 ### Tech Stack
-- **Framework**: Next.js 14.2 with App Router (Server Components by default)
+- **Framework**: Next.js 16.4 with App Router (Server Components by default)
 - **Database**: PostgreSQL (Supabase) with Prisma ORM
 - **Auth**: Kinde Auth (OAuth) - user ID from Kinde is used as primary key
 - **Payments**: Stripe + Stripe Connect for vendor payouts (10% platform fee)

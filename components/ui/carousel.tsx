@@ -111,6 +111,8 @@ const Carousel = React.forwardRef<
         return
       }
 
+      // Reads Embla's starting state once it's ready; same as shadcn/ui's carousel.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       onSelect(api)
       api.on("reInit", onSelect)
       api.on("select", onSelect)

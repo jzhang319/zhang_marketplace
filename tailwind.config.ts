@@ -1,5 +1,20 @@
 import type { Config } from "tailwindcss"
-import { withUt } from "uploadthing/tw";
+import plugin from "tailwindcss/plugin";
+
+// Same as uploadthing's withUt() helper, written out by hand. withUt() finds
+// its content paths with a dynamic require.resolve, which makes Turbopack
+// (the default bundler from Next.js 16) try to bundle every file under
+// node_modules/@uploadthing, and the build fails on their .d.cts files.
+const uploadthingVariants = plugin(({ addVariant }) => {
+  addVariant("ut-button", '&>*[data-ut-element="button"]');
+  addVariant("ut-allowed-content", '&>*[data-ut-element="allowed-content"]');
+  addVariant("ut-label", '&>*[data-ut-element="label"]');
+  addVariant("ut-upload-icon", '&>*[data-ut-element="upload-icon"]');
+  addVariant("ut-clear-btn", '&>*[data-ut-element="clear-btn"]');
+  addVariant("ut-readying", '&[data-state="readying"]');
+  addVariant("ut-ready", '&[data-state="ready"]');
+  addVariant("ut-uploading", '&[data-state="uploading"]');
+});
 
 const config = {
   darkMode: ["class"],
@@ -8,6 +23,7 @@ const config = {
     './components/**/*.{ts,tsx}',
     './app/**/*.{ts,tsx}',
     './src/**/*.{ts,tsx}',
+    './node_modules/@uploadthing/react/dist/**',
 	],
   prefix: "",
   theme: {
@@ -76,7 +92,8 @@ const config = {
     },
   },
   plugins: [require("tailwindcss-animate"), require('@tailwindcss/typography'),require('@tailwindcss/aspect-ratio'),
+    uploadthingVariants,
   ],
 } satisfies Config
 
-export default withUt(config)
+export default config

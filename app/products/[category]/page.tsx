@@ -47,10 +47,11 @@ async function getData(category: string) {
 export default async function CategoryPage({
   params,
 }: {
-  params: { category: string };
+  params: Promise<{ category: string }>;
 }) {
   noStore();
-  const data = await getData(params.category);
+  const { category } = await params;
+  const data = await getData(category);
 
   return (
     <section className="max-w-7xl mx-auto px-4 md:px-8">
